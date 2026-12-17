@@ -45,6 +45,8 @@ def build(root, output, rpm):
         entry = config['entry']
         module, function = entry.split(':')
         entry_file = app / config['python_path'] / (module.replace('.', '/') + '.py')
+        if not entry_file.is_file():
+            entry_file = entry_file.with_suffix('') / '__init__.py'
         assert entry_file.is_file(), f'Missing entry module: {entry_file}'
         tree = ast.parse(entry_file.read_text())
         assert any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == function for n in tree.body), entry
