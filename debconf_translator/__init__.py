@@ -4,7 +4,7 @@ import gettext
 import locale
 import os
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 __app_id__ = "se.danielnylander.debconf-translator"
 __author__ = "Daniel Nylander"
 __email__ = "daniel@danielnylander.se"
